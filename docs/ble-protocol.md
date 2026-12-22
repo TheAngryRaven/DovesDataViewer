@@ -197,8 +197,9 @@ case-insensitively in constant time. Golden vectors (firmware
 - **Lockout:** 5 wrong answers lock for 60 s, doubling per lockout up to 15 min.
   RAM-only — a power cycle clears it.
 - **Squat limit:** a locked session that hasn't authenticated within **20 s** of
-  connecting gets `AUTH:TIMEOUT` and is dropped. Prompting a user for the PIN
-  counts against it.
+  connecting gets `AUTH:TIMEOUT` and is dropped, and the logger then stops
+  advertising for 5 s, so a reconnect must allow for that pause. Prompting a user
+  for the PIN counts against the 20 s.
 - **The camera always wins.** If the Insta360 auto-record needs the radio (camera
   waking or recording), the logger sends `AUTH:CAMERA` and drops a remote session —
   before or after authentication. An engine start ends a remote session with
@@ -209,11 +210,12 @@ case-insensitively in constant time. Golden vectors (firmware
   handshake with the typed PIN (the web client does).
 - **`PINGET`** → `PIN:<4 digits>`, **open sessions only** (`AUTH:REQUIRED`
   otherwise). `SERR:NOT_FOUND` means the logger has no valid PIN stored right
-  now: treat it as "nothing learned", not as an error.
+  now: treat it as "nothing learned", not as an error. This is how a client learns
+  the PIN without anyone typing it: a local start hands it over, and the client
+  stores it for the next remote start.
 - **`AUTH:BUSY` to an answer** also means the logger couldn't read its own PIN
   (SD busy, settings unreadable): the nonce is kept and no try is counted, so
-  resending the same answer once is safe. This is how a client learns the PIN without anyone typing it: a
-  local start hands it over, and the client stores it for the next remote start.
+  resending the same answer once is safe.
 - **The PIN is 4 digits, leading zeros allowed.** Shown on the logger under
   Transfer → PIN (hold Select to reveal; it hides itself again).
 
@@ -408,7 +410,8 @@ invalid one is regenerated), so a client's stored PIN stays good across it.
 |---|---|---|---|
 | `device_name` | string | ≤32 chars | Custom logger name |
 | `bluetooth_name` | string | ≤30 chars | Advertised BLE name (visible during pairing) |
-| `bluetooth_pin` | number | 0–9999 (4 digits) | Pairing PIN |
+| `bluetooth_pin` | number | exactly 4 digits, leading zeros allowed | Remote-transfer PIN (§3.3) |
+| `remote_transfer` | enum | `on` / `off` | Lets the app start a transfer from the main menu (§3.3); PIN-gated firmware only |
 | `driver_name` | string | ≤30 chars | Written into the DOVEX session header |
 | `lap_detection_distance` | number | 1–50 (m) | Start/finish crossing threshold |
 | `waypoint_detection_distance` | number | 5–100 (m) | Waypoint/course detector proximity zone |

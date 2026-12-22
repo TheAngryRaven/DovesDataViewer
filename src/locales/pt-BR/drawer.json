@@ -540,7 +540,7 @@
     "errorIdle": "O registrador encerrou a transferência remota após 10 minutos sem atividade. Conecte novamente para continuar.",
     "errorBusy": "O registrador está ocupado. Conecte novamente em instantes.",
     "errorNoReply": "O registrador parou de responder. Conecte novamente.",
-    "errorDisconnected": "O registrador caiu a conexão. Verifique se ele está no menu principal e conecte novamente.",
+    "errorDisconnected": "A conexão com o registrador caiu. Verifique se ele está no menu principal e conecte novamente.",
     "errorProtocol": "O registrador não aceitou a conexão. Conecte novamente."
   }
 }

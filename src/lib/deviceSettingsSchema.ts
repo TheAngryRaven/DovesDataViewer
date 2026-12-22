@@ -160,7 +160,7 @@ export const DEVICE_SETTINGS_SCHEMA: DeviceSettingDef[] = [
     min: 0,
     max: 9999,
     description:
-      'Unlocks a transfer started from the app while the logger sits on its menu. Also shown on the logger under Transfer → PIN',
+      '4-digit PIN. On firmware with Remote Transfer it unlocks transfers started from the app, and the logger shows it under Transfer → PIN',
   },
   {
     // Logger plan 0019 / viewer plan 0031: the menu advertises a PIN-locked
